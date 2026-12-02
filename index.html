@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- หน้าแรก -->
+    <main id="homePage" class="dashboard">
+
+        <header class="header">
+            <div class="home-icon">🏠</div>
+            <h1>SMART HOME</h1>
+            <p>ระบบควบคุมบ้านอัจฉริยะ</p>
+        </header>
+
+        <h2 class="section-title">เลือกห้องที่ต้องการ</h2>
+
+        <div class="room-container">
+
+           <!-- หน้าบ้าน -->
+            <div class="room-card">
+                <div class="room-icon">🏠</div>
+                <h3>หน้าบ้าน</h3>
+                <p id="bedroom1Overview">🌙 ปิดไฟ</p>
+                <button onclick="openRoom('bedroom1Status', 'ห้องนอน 1')">
+                    เข้าห้อง
+                </button>
+            </div>
+          
+          <!-- ห้องนอน 1 -->
+            <div class="room-card">
+                <div class="room-icon">🛏️</div>
+                <h3>ห้องนอน 1</h3>
+                <p id="bedroom1Overview">🌙 ปิดไฟ</p>
+                <button onclick="openRoom('bedroom1Status', 'ห้องนอน 1')">
+                    เข้าห้อง
+                </button>
+            </div>
+
+            <!-- ห้องนอน 2 -->
+            <div class="room-card">
+                <div class="room-icon">🛏️</div>
+                <h3>ห้องนอน 2</h3>
+                <p id="bedroom2Overview">🌙 ปิดไฟ</p>
+                <button onclick="openRoom('bedroom2Status', 'ห้องนอน 2')">
+                    เข้าห้อง
+                </button>
+            </div>
+
+            <!-- ห้องนั่งเล่น -->
+            <div class="room-card">
+                <div class="room-icon">🛋️</div>
+                <h3>ห้องนั่งเล่น</h3>
+                <p id="livingOverview">🌙 ปิดไฟ</p>
+                <button onclick="openRoom('livingStatus', 'ห้องนั่งเล่น')">
+                    เข้าห้อง
+                </button>
+            </div>
+
+            <!-- ห้องครัว -->
+            <div class="room-card">
+                <div class="room-icon">🍳</div>
+                <h3>ห้องครัว</h3>
+                <p id="kitchenOverview">🌙 ปิดไฟ</p>
+                <button onclick="openRoom('kitchenStatus', 'ห้องครัว')">
+                    เข้าห้อง
+                </button>
+            </div>
+
+            <!-- ห้องน้ำ -->
+            <div class="room-card">
+                <div class="room-icon">🚿</div>
+                <h3>ห้องน้ำ</h3>
+                <p id="bathroomOverview">🌙 ปิดไฟ</p>
+                <button onclick="openRoom('bathroomStatus', 'ห้องน้ำ')">
+                    เข้าห้อง
+                </button>
+            </div>
+
+        </div>
+
+        <footer>
+            Smart Home Control System
+        </footer>
+
+    </main>
+
+
+    <!-- หน้าควบคุมภายในห้อง -->
+    <main id="roomPage" class="room-detail hidden">
+
+        <button class="back-button" onclick="goHome()">
+            ← กลับหน้าหลัก
+        </button>
+
+        <div class="detail-card">
+
+            <div class="room-icon large-icon">🏠</div>
+
+            <h2 id="roomTitle">ชื่อห้อง</h2>
+
+            <p class="control-label">ระบบควบคุมแสงสว่าง</p>
+
+            <div id="roomStatus" class="light-status">
+                🌙 ปิดไฟ
+            </div>
+
+            <div class="light-icon" id="lightIcon">
+                💡
+            </div>
+
+            <div class="control-buttons">
+                <button class="on-button" onclick="turnOnLight()">
+                    เปิดไฟ
+                </button>
+
+                <button class="off-button" onclick="turnOffLight()">
+                    ปิดไฟ
+                </button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
